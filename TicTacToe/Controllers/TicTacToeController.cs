@@ -138,7 +138,7 @@ internal class TicTacToeController
         TicTacToeGameRecord game = this._ticTacToeService.CreateGame(mode, timer, session);
 
         if (mode == GameMode.Manual)
-        {
+        {.
             UserSession? playerTwoSession = this._authController.GetPlayer2();
 
             if (playerTwoSession is null || playerTwoSession.UserName.Equals(session.UserName, StringComparison.OrdinalIgnoreCase))

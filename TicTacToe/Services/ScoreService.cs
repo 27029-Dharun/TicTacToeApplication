@@ -10,7 +10,7 @@ namespace TicTacToe.Services;
 /// </summary>
 internal class ScoreService
 {
-    private readonly RepositorySelector _scoreRepository;
+    private readonly RepositorySelector _repositorySelector;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ScoreService"/> class.
@@ -18,7 +18,7 @@ internal class ScoreService
     /// <param name="repository">Instance of the repository.</param>
     public ScoreService(RepositorySelector repository)
     {
-        this._scoreRepository = repository;
+        this._repositorySelector = repository;
     }
 
     /// <summary>
@@ -28,7 +28,7 @@ internal class ScoreService
     /// <returns>The list of tuple with username, total points, wins.</returns>
     public List<(string Username, int TotalPoints, int Wins)> GetTicTacToeLeaderBoard(UserSession session)
     {
-        return this._scoreRepository.GetScoreRepository(session).GetAll()
+        return this._repositorySelector.GetScoreRepository(session).GetAll()
             .Where(s => s.TicTacToeStats.Points > 0)
             .OrderByDescending(s => s.TicTacToeStats.Points)
             .ThenByDescending(s => s.TicTacToeStats.Wins)
@@ -44,7 +44,7 @@ internal class ScoreService
     /// <returns>The list of tuple with username, total points, wins.</returns>
     public List<(string Username, int TotalPoints)> GetSnakeWaterGunLeaderBoard(UserSession session)
     {
-        return this._scoreRepository.GetScoreRepository(session).GetAll()
+        return this._repositorySelector.GetScoreRepository(session).GetAll()
             .Where(s => s.SnakeWaterGunStats.Wins > 0)
             .OrderByDescending(s => s.SnakeWaterGunStats.Points)
             .ThenByDescending(s => s.SnakeWaterGunStats.Wins + s.SnakeWaterGunStats.Losses)
@@ -61,7 +61,7 @@ internal class ScoreService
     /// <returns>The score of the user.</returns>
     public GameStats GetScoreByUserName(UserSession session, GameType type)
     {
-        Score score = this._scoreRepository.GetScoreRepository(session).GetScore(session.UserName);
+        Score score = this._repositorySelector.GetScoreRepository(session).GetScore(session.UserName);
 
         if (type == GameType.TicTacToe)
         {
@@ -81,14 +81,14 @@ internal class ScoreService
     /// <param name="session">The user session.</param>
     public void RecordTicTacToeWin(string userName, GameMode mode, UserSession session)
     {
-        Score playerScore = this._scoreRepository.GetScoreRepository(session).GetScore(userName);
+        Score playerScore = this._repositorySelector.GetScoreRepository(session).GetScore(userName);
         int pointsEarned = Configurable.GetPointsForMode(mode);
 
         playerScore.TicTacToeStats.Wins++;
         playerScore.TicTacToeStats.Points += pointsEarned;
         playerScore.TicTacToeStats.PointsByMode[mode] = playerScore.TicTacToeStats.PointsByMode.GetValueOrDefault(mode) + pointsEarned;
 
-        this._scoreRepository.GetScoreRepository(session).SaveScore(playerScore);
+        this._repositorySelector.GetScoreRepository(session).SaveScore(playerScore);
     }
 
     /// <summary>
@@ -98,10 +98,10 @@ internal class ScoreService
     /// <param name="session">The user session.</param>
     public void RecordTicTacToeLoss(string userName, UserSession session)
     {
-        Score playerScore = this._scoreRepository.GetScoreRepository(session).GetScore(userName);
-        playerScore.SnakeWaterGunStats.Losses++;
+        Score playerScore = this._repositorySelector.GetScoreRepository(session).GetScore(userName);
+        playerScore.TicTacToeStats.Losses++;
 
-        this._scoreRepository.GetScoreRepository(session).SaveScore(playerScore);
+        this._repositorySelector.GetScoreRepository(session).SaveScore(playerScore);
     }
 
     /// <summary>
@@ -112,12 +112,12 @@ internal class ScoreService
     /// <param name="session">The user session.</param>
     public void RecordTicTacToeDraw(string userName, GameMode mode, UserSession session)
     {
-        Score playerScore = this._scoreRepository.GetScoreRepository(session).GetScore(userName);
+        Score playerScore = this._repositorySelector.GetScoreRepository(session).GetScore(userName);
         playerScore.TicTacToeStats.Draws++;
         playerScore.TicTacToeStats.Points += Configurable.PointForTicTacToeDraw;
         playerScore.TicTacToeStats.PointsByMode[mode] = playerScore.TicTacToeStats.PointsByMode.GetValueOrDefault(mode) + 1;
 
-        this._scoreRepository.GetScoreRepository(session).SaveScore(playerScore);
+        this._repositorySelector.GetScoreRepository(session).SaveScore(playerScore);
     }
 
     /// <summary>
@@ -126,12 +126,12 @@ internal class ScoreService
     /// <param name="session">The session of the user.</param>
     internal void RecordSnakeWaterGunWin(UserSession session)
     {
-        Score playerScore = this._scoreRepository.GetScoreRepository(session).GetScore(session.UserName);
+        Score playerScore = this._repositorySelector.GetScoreRepository(session).GetScore(session.UserName);
 
         playerScore.SnakeWaterGunStats.Wins++;
         playerScore.SnakeWaterGunStats.Points += Configurable.PointForSnakeWaterGunWin;
 
-        this._scoreRepository.GetScoreRepository(session).SaveScore(playerScore);
+        this._repositorySelector.GetScoreRepository(session).SaveScore(playerScore);
     }
 
     /// <summary>
@@ -140,11 +140,11 @@ internal class ScoreService
     /// <param name="session">The session of the user.</param>
     internal void RecordSnakeWaterGunLoss(UserSession session)
     {
-        Score playerScore = this._scoreRepository.GetScoreRepository(session).GetScore(session.UserName);
+        Score playerScore = this._repositorySelector.GetScoreRepository(session).GetScore(session.UserName);
 
         playerScore.SnakeWaterGunStats.Losses++;
 
-        this._scoreRepository.GetScoreRepository(session).SaveScore(playerScore);
+        this._repositorySelector.GetScoreRepository(session).SaveScore(playerScore);
     }
 
     /// <summary>
@@ -153,6 +153,6 @@ internal class ScoreService
     /// <param name="session">The user session when created.</param>
     internal void ClearGuestData(UserSession session)
     {
-        this._scoreRepository.ClearGuest(session);
+        this._repositorySelector.ClearGuest(session);
     }
 }

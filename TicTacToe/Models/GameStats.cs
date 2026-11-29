@@ -12,7 +12,7 @@ internal class GameStats
     public int Wins { get; set; }
 
     /// <summary>
-    /// Gets or sets the number of wins.
+    /// Gets or sets the number of losses.
     /// </summary>
     /// <value>The number of losses.</value>
     public int Losses { get; set; }
@@ -20,6 +20,6 @@ internal class GameStats
     /// <summary>
     /// Gets or sets the points of the player.
     /// </summary>
-    /// <value>The number of wins.</value>
+    /// <value>The points of the player.</value>
     public int Points { get; set; }
 }

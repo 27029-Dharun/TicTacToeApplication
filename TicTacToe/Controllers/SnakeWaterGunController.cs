@@ -133,7 +133,7 @@ internal class SnakeWaterGunController
             {
                 this._scoreService.RecordSnakeWaterGunWin(session);
             }
-            else
+            else if (computerScore > userScore)
             {
                 this._scoreService.RecordSnakeWaterGunLoss(session);
             }

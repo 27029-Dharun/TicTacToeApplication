@@ -12,14 +12,14 @@ internal class SnakeWaterGunGameRecord : GameRecord
     public int BestOf { get; set; }
 
     /// <summary>
-    /// Gets or sets the symbol used by Player One in the game.
+    /// Gets or sets the score of Player One in the game.
     /// </summary>
-    /// <value>The symbol used by Player One.</value>
+    /// <value>The score of Player One.</value>
     public int PlayerOneScore { get; set; }
 
     /// <summary>
-    /// Gets or sets the symbol used by Player Two in the game.
+    /// Gets or sets the score of Player Two in the game.
     /// </summary>
-    /// <value>The symbol used by Player Two.</value>
+    /// <value>The score of Player Two.</value>
     public int PlayerTwoScore { get; set; }
 }

@@ -30,7 +30,7 @@ internal class AuthService
     /// <returns>A tuple with status and message returned from the method.</returns>
     public (bool success, string message) CreateUser(string userName, string name, string password, string confirmPassword, string email)
     {
-        if (confirmPassword == password)
+        if (confirmPassword != password)
         {
             return (false, "Password didn't match");
         }
@@ -110,7 +110,7 @@ internal class AuthService
     {
         User user = this._userRepository.GetUser(session.UserName) ?? throw new ArgumentNullException("Username not found");
 
-        bool isValid = BCrypt.Net.BCrypt.Verify(password, user.HashedPassword);
+        bool isValid = BCrypt.Net.BCrypt.Verify(oldPassword, user.HashedPassword);
 
         if (!isValid)
         {

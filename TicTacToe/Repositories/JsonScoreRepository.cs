@@ -27,7 +27,7 @@ internal class JsonScoreRepository : IScoreRepository
     /// <inheritdoc/>
     public List<Score> GetAll()
     {
-        return this._scores;
+        return this._scores.ToList();
     }
 
     /// <inheritdoc/>
