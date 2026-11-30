@@ -24,4 +24,9 @@ internal enum GameMode
     /// Represents the option to start a manual game.
     /// </summary>
     Manual,
+
+    /// <summary>
+    /// Represents an option to return back to main menu.
+    /// </summary>
+    BackToMainMenu,
 }

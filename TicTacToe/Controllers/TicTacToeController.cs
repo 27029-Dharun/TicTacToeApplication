@@ -122,6 +122,12 @@ internal class TicTacToeController
     private void StartNewGame(UserSession session)
     {
         GameMode mode = this._ticTacToeView.GetGameMode();
+
+        if (mode == GameMode.BackToMainMenu)
+        {
+            return;
+        }
+
         TimerOption timerOption = this._ticTacToeView.GetTimerOption();
 
         this.StartGame(mode, timerOption, session);

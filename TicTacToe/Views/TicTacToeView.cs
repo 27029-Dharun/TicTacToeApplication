@@ -292,7 +292,7 @@ internal class TicTacToeView
         var mainMenu = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("Select a game mode to start")
-                    .AddChoices("Easy", "Medium", "Hard", "Manual"));
+                    .AddChoices("Easy", "Medium", "Hard", "Manual", "Back to main menu"));
 
         return mainMenu switch
         {
@@ -300,6 +300,7 @@ internal class TicTacToeView
             "Medium" => GameMode.Medium,
             "Hard" => GameMode.Hard,
             "Manual" => GameMode.Manual,
+            "Back to main menu" => GameMode.BackToMainMenu,
             _ => throw new InvalidOperationException("Invalid choice")
         };
     }
