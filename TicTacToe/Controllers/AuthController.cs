@@ -102,7 +102,8 @@ internal class AuthController
     internal void ChangePassword(UserSession session)
     {
         string oldPassword = this._authView.GetPassword("Enter your old password: ");
-        string password = this._authView.GetPassword();
+        string password = this._authView.GetPassword("Enter your new password: ");
+        string confirmPassword = this._authView.GetPassword("Enter password again to confirm: ");
 
         if (!this._authService.EditPassword(oldPassword, password, session))
         {

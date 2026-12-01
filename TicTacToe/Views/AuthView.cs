@@ -79,8 +79,7 @@ internal class AuthView
             Ui.Error($"Tries left: {--remainingAttempts}\n");
 
             password = AnsiConsole.Prompt(
-            new TextPrompt<string>("Enter your password: ")
-                .PromptStyle("grey")
+            new TextPrompt<string>($"[grey]{msg}[/]")
                 .Secret('*'));
         }
 

@@ -188,8 +188,10 @@ internal class SnakeWaterGunView
             .Border(TableBorder.Rounded)
             .AddColumn("Game No")
             .AddColumn("Date")
+            .AddColumn("Time")
             .AddColumn("Result")
-            .AddColumn("Score");
+            .AddColumn($"{session.UserName}")
+            .AddColumn("Computer");
 
         int i = 1;
 
@@ -213,8 +215,10 @@ internal class SnakeWaterGunView
             table.AddRow(
                 i.ToString(),
                 game.PlayedAt.ToLocalTime().ToString("dd-MM-yyyy"),
+                game.PlayedAt.ToLocalTime().ToString("HH:mm"),
                 result,
-                $"{game.PlayerOneScore}-{game.PlayerTwoScore}");
+                game.PlayerOneScore.ToString(),
+                game.PlayerTwoScore.ToString());
 
             i++;
         }

@@ -117,10 +117,6 @@ internal class AppController
 
         switch (option)
         {
-            case EditOption.Name:
-                this._authController.ChangeName(session);
-                break;
-
             case EditOption.Password:
                 this._authController.ChangePassword(session);
                 break;

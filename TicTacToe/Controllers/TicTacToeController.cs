@@ -30,11 +30,11 @@ internal class TicTacToeController
     {
         this._ticTacToeView = boardView;
         this._ticTacToeService = ticTacToeService;
+        this._scoreService = scoreService;
+        this._authController = authController;
         this._easyStrategy = new EasyStrategy();
         this._mediumStrategy = new MediumStrategy();
         this._hardStrategy = new HardStrategy();
-        this._scoreService = scoreService;
-        this._authController = authController;
     }
 
     /// <summary>

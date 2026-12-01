@@ -151,6 +151,8 @@ internal class TicTacToeView
         this.RunMatch(board, gameRecord, () =>
         {
             int moveIndex = 0;
+            bool isAutoPlaying = true;
+            int nextMoveSeconds = 1000;
 
             while (moveIndex < gameRecord.Moves.Count)
             {
@@ -161,33 +163,68 @@ internal class TicTacToeView
                     ? gameRecord.PlayerOneName
                     : gameRecord.PlayerTwoName;
 
-                AnsiConsole.MarkupLine($"[grey]Move {moveIndex + 1}/{gameRecord.Moves.Count} | {playerName} - {currentMove.Symbol} {currentMove.Timestamp}[/]");
+                string modeStatus = isAutoPlaying
+                    ? "[green]Auto-playing (Press any key to pause)[/]"
+                    : "[yellow]Paused (Left/Right arrows to step, Q to quit)[/]";
 
-                ConsoleKey key = Console.ReadKey().Key;
+                AnsiConsole.MarkupLine($"[grey]Move {moveIndex + 1}/{gameRecord.Moves.Count} | {playerName} - {currentMove.Symbol} {currentMove.Timestamp}[/]\n{modeStatus}");
 
-                if (key == ConsoleKey.Escape || key == ConsoleKey.Q)
+                if (isAutoPlaying)
                 {
-                    return;
+                    int elapsed = 0;
+                    while (elapsed < nextMoveSeconds)
+                    {
+                        if (Console.KeyAvailable)
+                        {
+                            Console.ReadKey();
+                            isAutoPlaying = false;
+                            break;
+                        }
+
+                        Thread.Sleep(50);
+                        elapsed += 50;
+                    }
+
+                    if (isAutoPlaying)
+                    {
+                        board[currentMove.Cell] = currentMove.Symbol;
+
+                        Symbol nextTurn = (moveIndex + 1 < gameRecord.Moves.Count)
+                            ? gameRecord.Moves[moveIndex + 1].Symbol
+                            : currentMove.Symbol;
+
+                        this.UpdateBoard(nextTurn);
+                        moveIndex++;
+                    }
                 }
-
-                if (key == ConsoleKey.RightArrow)
+                else
                 {
-                    board[currentMove.Cell] = currentMove.Symbol;
+                    ConsoleKey key = Console.ReadKey().Key;
 
-                    Symbol nextTurn = (moveIndex + 1 < gameRecord.Moves.Count)
-                        ? gameRecord.Moves[moveIndex + 1].Symbol
-                        : currentMove.Symbol;
+                    if (key == ConsoleKey.Escape || key == ConsoleKey.Q)
+                    {
+                        return;
+                    }
 
-                    this.UpdateBoard(nextTurn);
-                    moveIndex++;
-                }
-                else if (key == ConsoleKey.LeftArrow && moveIndex > 0)
-                {
-                    moveIndex--;
-                    var previousMove = gameRecord.Moves[moveIndex];
-                    board[previousMove.Cell] = Symbol.Empty;
+                    if (key == ConsoleKey.RightArrow)
+                    {
+                        board[currentMove.Cell] = currentMove.Symbol;
 
-                    this.UpdateBoard(previousMove.Symbol);
+                        Symbol nextTurn = (moveIndex + 1 < gameRecord.Moves.Count)
+                            ? gameRecord.Moves[moveIndex + 1].Symbol
+                            : currentMove.Symbol;
+
+                        this.UpdateBoard(nextTurn);
+                        moveIndex++;
+                    }
+                    else if (key == ConsoleKey.LeftArrow && moveIndex > 0)
+                    {
+                        moveIndex--;
+                        var previousMove = gameRecord.Moves[moveIndex];
+                        board[previousMove.Cell] = Symbol.Empty;
+
+                        this.UpdateBoard(previousMove.Symbol);
+                    }
                 }
             }
 
@@ -451,6 +488,7 @@ internal class TicTacToeView
             .Border(TableBorder.Rounded)
             .AddColumn("Game No")
             .AddColumn("Date")
+            .AddColumn("Time")
             .AddColumn("Opponent")
             .AddColumn("Result")
             .AddColumn("Mode")
@@ -488,6 +526,7 @@ internal class TicTacToeView
             table.AddRow(
                 i.ToString(),
                 game.PlayedAt.ToLocalTime().ToString("dd-MM-yyyy"),
+                game.PlayedAt.ToLocalTime().ToString("HH:mm"),
                 opponent,
                 result,
                 game.Mode.ToString(),
@@ -543,9 +582,9 @@ internal class TicTacToeView
         for (int i = 0; i < this._board.Length; i += 3)
         {
             table.AddRow(
-                this.FormatCell(this._board[i], i == selectedIndex),
-                this.FormatCell(this._board[i + 1], i + 1 == selectedIndex),
-                this.FormatCell(this._board[i + 2], i + 2 == selectedIndex));
+                this.FormatCell(this._board[i], i == selectedIndex, currentTurn),
+                this.FormatCell(this._board[i + 1], i + 1 == selectedIndex, currentTurn),
+                this.FormatCell(this._board[i + 2], i + 2 == selectedIndex, currentTurn));
         }
 
         return Align.Center(new Rows(
@@ -578,14 +617,15 @@ internal class TicTacToeView
         AnsiConsole.Write(playerInfo);
     }
 
-    private string FormatCell(Symbol symbol, bool isSelected)
+    private string FormatCell(Symbol symbol, bool isSelected, Symbol currentTurn)
     {
         string display = symbol == Symbol.Empty ? " " : symbol.ToString();
         string padded = $"  {display}  ";
 
         if (isSelected)
         {
-            return $"[black on aqua]{padded}[/]";
+            string color = currentTurn == Symbol.X ? "black on aqua" : "black on yellow";
+            return $"[{color}]{padded}[/]";
         }
 
         return symbol switch

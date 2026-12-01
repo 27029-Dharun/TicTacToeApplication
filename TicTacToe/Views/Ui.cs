@@ -22,7 +22,7 @@ internal class Ui
     /// <param name="message">The success message to display.</param>
     public static void Success(string message)
     {
-        AnsiConsole.Markup("[green]" + Markup.Escape(message) + "[/]");
+        AnsiConsole.MarkupLine("[green]" + Markup.Escape(message) + "[/]");
     }
 
     /// <summary>
@@ -31,7 +31,7 @@ internal class Ui
     /// <param name="message">The error message to display.</param>
     public static void Error(string message)
     {
-        AnsiConsole.Markup("[red]" + Markup.Escape(message) + "[/]");
+        AnsiConsole.MarkupLine("[red]" + Markup.Escape(message) + "[/]");
     }
 
     /// <summary>
