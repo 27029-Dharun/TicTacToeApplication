@@ -103,11 +103,17 @@ internal class AuthService
     /// </summary>
     /// <param name="oldPassword">The old password of the user.</param>
     /// <param name="password">The password of the user.</param>
+    /// <param name="confirmPassword">The confirmation password entered by the user.</param>
     /// <param name="session">The session of the logged in user.</param>
     /// <returns>The boolean true if the password changed; otherwise, false.</returns>
     /// <exception cref="ArgumentNullException">The argument null exception.</exception>
-    internal bool EditPassword(string oldPassword, string password, UserSession session)
+    internal bool EditPassword(string oldPassword, string password, string confirmPassword, UserSession session)
     {
+        if (confirmPassword != password)
+        {
+            return false;
+        }
+
         User user = this._userRepository.GetUser(session.UserName) ?? throw new ArgumentNullException("Username not found");
 
         bool isValid = BCrypt.Net.BCrypt.Verify(oldPassword, user.HashedPassword);

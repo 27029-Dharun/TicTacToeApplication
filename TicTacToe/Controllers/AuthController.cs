@@ -105,7 +105,7 @@ internal class AuthController
         string password = this._authView.GetPassword("Enter your new password: ");
         string confirmPassword = this._authView.GetPassword("Enter password again to confirm: ");
 
-        if (!this._authService.EditPassword(oldPassword, password, session))
+        if (!this._authService.EditPassword(oldPassword, password, confirmPassword, session))
         {
             this._authView.DisplayError("Failed to change the password.");
             return;
