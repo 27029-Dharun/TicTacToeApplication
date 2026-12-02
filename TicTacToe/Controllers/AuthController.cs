@@ -80,22 +80,6 @@ internal class AuthController
     }
 
     /// <summary>
-    /// Represent an option to change the name.
-    /// </summary>
-    /// <param name="session">The user's session</param>
-    internal void ChangeName(UserSession session)
-    {
-        string name = this._authView.GetName();
-        if (!this._authService.EditName(name, session))
-        {
-            this._authView.DisplayError("Failed to change the name.");
-            return;
-        }
-
-        this._authView.DisplaySuccess("Name changed successfully.");
-    }
-
-    /// <summary>
     /// Changes the password.
     /// </summary>
     /// <param name="session">The session of the user.</param>

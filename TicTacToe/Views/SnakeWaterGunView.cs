@@ -252,16 +252,16 @@ internal class SnakeWaterGunView
 
         for (int i = 0; i < leaderboard.Count; i++)
         {
-            var entry = leaderboard[i];
+            var (username, totalPoints) = leaderboard[i];
             int rank = i + 1;
-            bool isCurrentUser = entry.Username.Equals(userName, StringComparison.OrdinalIgnoreCase);
+            bool isCurrentUser = username.Equals(userName, StringComparison.OrdinalIgnoreCase);
 
             if (isCurrentUser)
             {
                 table.AddRow(
                     $"[aqua] #{rank} [/]",
-                    $"[aqua] {Markup.Escape(entry.Username)} (You) [/]",
-                    $"[aqua] {entry.TotalPoints} [/]");
+                    $"[aqua] {Markup.Escape(username)} (You) [/]",
+                    $"[aqua] {totalPoints} [/]");
             }
             else
             {
@@ -269,14 +269,14 @@ internal class SnakeWaterGunView
                 {
                     1 => "bold gold1",
                     2 => "bold silver",
-                    3 => "bold yellow",
+                    3 => "orange1",
                     _ => "grey"
                 };
 
                 table.AddRow(
                     $"[{rankColor}]#{rank}[/]",
-                    $"[white]{entry.Username}[/]",
-                    $"[yellow]{entry.TotalPoints}[/]");
+                    $"[white]{username}[/]",
+                    $"[white]{totalPoints}[/]");
             }
         }
 

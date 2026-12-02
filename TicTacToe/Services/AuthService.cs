@@ -83,22 +83,6 @@ internal class AuthService
     }
 
     /// <summary>
-    /// Edits the name of the user.
-    /// </summary>
-    /// <param name="name">The name of the user.</param>
-    /// <param name="session">The logged in user session.</param>
-    /// <returns>True if the name changed; otherwise, false.</returns>
-    /// <exception cref="ArgumentNullException">The argument null exception when username doesn't exists.</exception>
-    internal bool EditName(string name, UserSession session)
-    {
-        User user = this._userRepository.GetUser(session.UserName) ?? throw new ArgumentNullException("Username not found");
-        user.Name = name;
-
-        this._userRepository.UpdateUser(user);
-        return true;
-    }
-
-    /// <summary>
     /// Edit the password.
     /// </summary>
     /// <param name="oldPassword">The old password of the user.</param>
