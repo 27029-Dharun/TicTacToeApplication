@@ -8,7 +8,7 @@ namespace TicTacToe.Repositories.Interfaces;
 internal interface IUserRepository
 {
     /// <summary>
-    /// Adds a new user to the repository
+    /// Adds a new user to the repository.
     /// </summary>
     /// <param name="user">The user entity to add.</param>
     void AddUser(User user);
@@ -31,6 +31,6 @@ internal interface IUserRepository
     /// Updates the user data.
     /// </summary>
     /// <param name="user">The user instance to get updated.</param>
-    /// <returns>True if the user gets updated; otherwise, false</returns>
+    /// <returns>True if the user gets updated; otherwise, false.</returns>
     bool UpdateUser(User user);
 }

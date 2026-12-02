@@ -56,7 +56,7 @@ internal class AuthView
     /// <summary>
     /// Prompts the user to enter a valid password while hiding the characters.
     /// </summary>
-    /// <param name="message">An optional parameter message</param>
+    /// <param name="message">An optional parameter message.</param>
     /// <returns>The validated password string.</returns>
     /// <exception cref="InvalidDataException">Thrown when the user runs out of valid password attempts.</exception>
     internal string GetPassword(string? message = null)

@@ -9,7 +9,7 @@ internal class UserSession
     /// Initializes a new instance of the <see cref="UserSession"/> class.
     /// </summary>
     /// <param name="userName">The username of the logged in user.</param>
-    /// <param name="isGuest">True if the user is guest</param>
+    /// <param name="isGuest">True if the user is guest.</param>
     public UserSession(string userName, bool isGuest)
     {
         this.UserName = userName;
@@ -32,5 +32,6 @@ internal class UserSession
     /// <summary>
     /// Gets or sets a value indicating whether the user has taken their last turn in the game.
     /// </summary>
+    /// <value>True if the user must start first; otherwise, false.</value>
     public bool IsStart { get; set; }
 }

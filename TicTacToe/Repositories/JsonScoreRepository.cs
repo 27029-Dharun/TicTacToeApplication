@@ -15,7 +15,7 @@ internal class JsonScoreRepository : IScoreRepository
     /// <summary>
     /// Initializes a new instance of the <see cref="JsonScoreRepository"/> class.
     /// </summary>
-    /// <param name="jsonFileManager">The instance of the Json file manager</param>
+    /// <param name="jsonFileManager">The instance of the Json file manager.</param>
     /// <param name="path">The path of the file to be stored.</param>
     public JsonScoreRepository(JsonFileManager jsonFileManager, string path)
     {

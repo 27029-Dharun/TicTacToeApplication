@@ -33,9 +33,9 @@ internal class AppView
     }
 
     /// <summary>
-    /// Displays the profile of the player
+    /// Displays the profile of the player.
     /// </summary>
-    /// <param name="username">the username of the player</param>
+    /// <param name="username">the username of the player.</param>
     /// <param name="fullName">Full name of the player.</param>
     /// <param name="email">Email of the player.</param>
     /// <param name="joinDate">Join date of the player.</param>

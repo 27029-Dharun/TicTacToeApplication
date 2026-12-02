@@ -15,7 +15,7 @@ internal class JsonUserRepository : IUserRepository
     /// <summary>
     /// Initializes a new instance of the <see cref="JsonUserRepository"/> class.
     /// </summary>
-    /// <param name="jsonFileManager">The instance of the Json file manager</param>
+    /// <param name="jsonFileManager">The instance of the Json file manager.</param>
     /// <param name="path">The path of the file to be stored.</param>
     public JsonUserRepository(JsonFileManager jsonFileManager, string path)
     {

@@ -6,7 +6,7 @@
 internal enum EditOption
 {
     /// <summary>
-    /// Represents an option to change password
+    /// Represents an option to change password.
     /// </summary>
     Password,
 

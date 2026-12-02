@@ -25,7 +25,7 @@ internal class RepositorySelector
     /// <param name="jsonTicTacToeRepository">Instance of the json game repository.</param>
     /// <param name="inMemoryTicTacToeRepository">Instance of the in-memory game repository.</param>
     /// <param name="jsonSnakeWaterGunRepository">Instance of the json snake water gun repository.</param>
-    /// <param name="inMemorySnakeWaterGunRepository">Instance of the in memory snake water gun repository</param>
+    /// <param name="inMemorySnakeWaterGunRepository">Instance of the in memory snake water gun repository.</param>
     public RepositorySelector(
         JsonScoreRepository jsonScoreRepository,
         InMemoryScoreRepository inMemoryScoreRepository,

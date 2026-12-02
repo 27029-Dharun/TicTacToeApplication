@@ -34,7 +34,7 @@ internal class SnakeWaterGunService
     /// <summary>
     /// Saves the game in repository.
     /// </summary>
-    /// <param name="session">The user session</param>
+    /// <param name="session">The user session.</param>
     /// <param name="bestOf">The best of matches.</param>
     /// <param name="userScore">The score scored by the user.</param>
     /// <param name="computerScore">Scores gained by the computer.</param>

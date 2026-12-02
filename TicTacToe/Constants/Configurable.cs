@@ -20,7 +20,7 @@ internal static class Configurable
     /// <summary>
     /// Points awarded for each game mode.
     /// </summary>
-    /// <param name="mode">The game mode selected</param>
+    /// <param name="mode">The game mode selected.</param>
     /// <returns>The points for the respective game mode.</returns>
     public static int GetPointsForMode(GameMode mode)
     {

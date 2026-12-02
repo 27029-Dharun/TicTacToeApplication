@@ -101,7 +101,7 @@ internal class AuthController
     /// <summary>
     /// Get the credentials of player 2.
     /// </summary>
-    /// <returns>The user session of the player 2</returns>
+    /// <returns>The user session of the player 2.</returns>
     internal UserSession? GetPlayer2()
     {
         while (true)

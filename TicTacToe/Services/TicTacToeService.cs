@@ -133,7 +133,7 @@ internal class TicTacToeService
     /// Creates a new game record based on the game mode, timer option, and user session.
     /// </summary>
     /// <param name="mode">The game mode selected.</param>
-    /// <param name="timer">The timer countdown for each move</param>
+    /// <param name="timer">The timer countdown for each move.</param>
     /// <param name="session">The user session creating the game.</param>
     /// <returns>The game instance created.</returns>
     internal TicTacToeGameRecord CreateGame(GameMode mode, TimerOption timer, UserSession session)

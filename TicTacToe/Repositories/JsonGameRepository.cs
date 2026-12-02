@@ -17,7 +17,7 @@ internal class JsonGameRepository<T> : IGameRepository<T>
     /// <summary>
     /// Initializes a new instance of the <see cref="JsonGameRepository{T}"/> class.
     /// </summary>
-    /// <param name="jsonFileManager">The instance of the Json file manager</param>
+    /// <param name="jsonFileManager">The instance of the Json file manager.</param>
     /// <param name="path">The path of the file to be stored.</param>
     public JsonGameRepository(JsonFileManager jsonFileManager, string path)
     {

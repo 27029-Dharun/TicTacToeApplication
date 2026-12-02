@@ -13,8 +13,8 @@ internal class SnakeWaterGunView
     /// Displays the live scoreboard at the top of each round.
     /// </summary>
     /// <param name="playerName">The name of the player.</param>
-    /// <param name="userScore">User's point</param>
-    /// <param name="computerScore">Computers point</param>
+    /// <param name="userScore">User's point.</param>
+    /// <param name="computerScore">Computers point.</param>
     /// <param name="round">Rounds completed.</param>
     /// <param name="bestOf">The best of rounds.</param>
     internal void DisplayScoreHeader(string playerName, int userScore, int computerScore, int round, int bestOf)
@@ -173,7 +173,7 @@ internal class SnakeWaterGunView
     /// Displays the top 100 game history.
     /// </summary>
     /// <param name="gameRecords">The list of game records.</param>
-    /// <param name="session">User session</param>
+    /// <param name="session">User session.</param>
     internal void DisplayHistory(List<SnakeWaterGunGameRecord> gameRecords, UserSession session)
     {
         Ui.Title("HISTORY");
@@ -293,7 +293,7 @@ internal class SnakeWaterGunView
     }
 
     /// <summary>
-    /// Displays the profile
+    /// Displays the profile.
     /// </summary>
     /// <param name="score">The score of the user.</param>
     /// <param name="username">The username of the player.</param>

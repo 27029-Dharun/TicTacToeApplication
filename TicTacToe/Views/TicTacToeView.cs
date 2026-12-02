@@ -243,7 +243,7 @@ internal class TicTacToeView
     /// <summary>
     /// Refreshes the board on screen after a move is made.
     /// </summary>
-    /// <param name="currentSymbol">Current symbol</param>
+    /// <param name="currentSymbol">Current symbol.</param>
     internal void UpdateBoard(Symbol currentSymbol)
     {
         this._liveContext?.UpdateTarget(this.BuildScreen(-1, currentSymbol, (int)this._timer));
@@ -473,7 +473,7 @@ internal class TicTacToeView
     /// Displays the top 100 game history.
     /// </summary>
     /// <param name="gameRecords">The list of game records.</param>
-    /// <param name="session">User session</param>
+    /// <param name="session">User session.</param>
     internal void DisplayHistory(List<TicTacToeGameRecord> gameRecords, UserSession session)
     {
         Ui.Title("HISTORY");
